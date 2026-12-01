@@ -1,0 +1,13 @@
+{
+  "docNo": "EJ-WEB-0001",
+  "date": "2026-11-26T10:00:00+07:00",
+  "lines": [
+    {"productCode":"WEB-A","productName":"สินค้าจากเว็บ A","unit":"ชิ้น","qty":2,"price":40,"discount":0},
+    {"productCode":"WEB-B","productName":"สินค้าจากเว็บ B","unit":"ชิ้น","qty":1,"price":25,"discount":0}
+  ],
+  "subTotal": 105,
+  "discount": 0,
+  "tax": 0,
+  "total": 105,
+  "paid": 120
+}

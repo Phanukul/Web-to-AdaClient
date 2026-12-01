@@ -1,0 +1,16 @@
+{
+  "name": "pos6-workshop-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json && vite build"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.0.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "qrcode-generator": "^2.0.4",
+    "bwip-js": "^4.11.4"
+  }
+}

@@ -1,0 +1,164 @@
+[
+  {
+    "source": "AdaClient.Services/Hardware/cCashDrawerService.cs",
+    "destination": "AdaClient.Services/Hardware/cCashDrawerService.cs",
+    "sha256": "0fd94f4ced0045fc8559d18fb45b5784007a174ad08f0821a6314a50a2a7d360",
+    "kind": "unchanged POS6 source"
+  },
+  {
+    "source": "AdaClient.Services/Hardware/cRawPrinterHelper.cs",
+    "destination": "AdaClient.Services/Hardware/cRawPrinterHelper.cs",
+    "sha256": "8aaf9f5fe8c42d058027c96b09439a1c395be8f5bcb13ab4a27f577083503cdc",
+    "kind": "unchanged POS6 source"
+  },
+  {
+    "source": "AdaClient.Services/Hardware/cHardwareTerminalContext.cs",
+    "destination": "AdaClient.Services/Hardware/cHardwareTerminalContext.cs",
+    "sha256": "e8adb1c912a4cd7904bd5582f9236fc4f376dec919efa9ae768a98ecc9f4b054",
+    "kind": "unchanged POS6 source"
+  },
+  {
+    "source": "AdaClient.Services/Hardware/cTerminalHardwareProfileProvider.cs",
+    "destination": "AdaClient.Services/Hardware/cTerminalHardwareProfileProvider.cs",
+    "sha256": "eb4655810251c4cf002703079914d7e9f65510779eca397204c7b5ea3d04b4c0",
+    "kind": "unchanged POS6 source"
+  },
+  {
+    "source": "AdaClient.App/Services/cHtmlReceiptPrinter.cs",
+    "destination": "AdaClient.App/Services/cHtmlReceiptPrinter.cs",
+    "sha256": "f3e0feb57bd67dbe9965a3dc58b9cc0ced9a104f5d1739c3b9ab8d46bc93e504",
+    "kind": "unchanged POS6 source"
+  },
+  {
+    "source": "AdaClient.App/Services/cEscPosRasterReceipt.cs",
+    "destination": "AdaClient.App/Services/cEscPosRasterReceipt.cs",
+    "sha256": "6a9b141baae94b9e903f267d55ee0575814a4e7506351d3b1b4926ef575a756c",
+    "kind": "unchanged POS6 source"
+  },
+  {
+    "source": "AdaClient.Core/Models/cmlWebSocketModels.cs",
+    "destination": "AdaClient.Core/Models/cmlWebSocketModels.cs",
+    "sha256": "579859a8769baa4f39c5160bb064c296998dce85fddd98742eeafba896dfa9bd",
+    "kind": "unchanged POS6 source"
+  },
+  {
+    "source": "AdaClient.Core/Models/cmlTerminalHardwareProfile.cs",
+    "destination": "AdaClient.Core/Models/cmlTerminalHardwareProfile.cs",
+    "sha256": "ff9fb7ce2cf6c6b3d087863d23d383be408a99be4aeb7af160166939b315e57b",
+    "kind": "unchanged POS6 source"
+  },
+  {
+    "source": "AdaClient.Core/Interfaces/ICashDrawerService.cs",
+    "destination": "AdaClient.Core/Interfaces/ICashDrawerService.cs",
+    "sha256": "c0cf5225d95a0d4bbe42ed6a9c0595e3aaf93b54a1de52975e89f22f14d97826",
+    "kind": "unchanged POS6 source"
+  },
+  {
+    "source": "AdaClient.Core/Interfaces/IRawPrinterHelper.cs",
+    "destination": "AdaClient.Core/Interfaces/IRawPrinterHelper.cs",
+    "sha256": "687d390cc19adebf20e605cf4f4f64c248ece5e453105d592d053885cfa349cc",
+    "kind": "unchanged POS6 source"
+  },
+  {
+    "source": "AdaClient.Core/Interfaces/IHardwareTerminalContext.cs",
+    "destination": "AdaClient.Core/Interfaces/IHardwareTerminalContext.cs",
+    "sha256": "1d92f0455a182483a82b4d87f66b4ece20db018bfdcd5c14f58a230f0095a161",
+    "kind": "unchanged POS6 source"
+  },
+  {
+    "source": "AdaClient.Core/Interfaces/ITerminalHardwareProfileProvider.cs",
+    "destination": "AdaClient.Core/Interfaces/ITerminalHardwareProfileProvider.cs",
+    "sha256": "ec7cc3c89a88fc66e748480bc72cd284d4fbd60563ba5a08dad6c5dba0699477",
+    "kind": "unchanged POS6 source"
+  },
+  {
+    "source": "AdaClient.Core/Interfaces/IHtmlReceiptPrinter.cs",
+    "destination": "AdaClient.Core/Interfaces/IHtmlReceiptPrinter.cs",
+    "sha256": "b690fa6ea1d47b7016b9c117ee753514a7ac5113664f3b5458aea93f0d5b2770",
+    "kind": "unchanged POS6 source"
+  },
+  {
+    "source": "ada-gateway/src/hardware/ada-client-named-pipe.client.ts",
+    "destination": "ada-gateway/src/hardware/ada-client-named-pipe.client.ts",
+    "sha256": "fcc3bfcc771389993a627307d4d99cac849e4026e408386d092a3fdf056de5c9",
+    "kind": "unchanged POS6 source"
+  },
+  {
+    "source": "ada-gateway/src/hardware/ada-client-ipc.config.ts",
+    "destination": "ada-gateway/src/hardware/ada-client-ipc.config.ts",
+    "sha256": "0e559b78db738f16f9413883d9d5f14ede31d7349075332e845489cc78f91638",
+    "kind": "unchanged POS6 source"
+  },
+  {
+    "source": "ada-gateway/src/pos/ej/ej-receipt-renderer.ts",
+    "destination": "ada-gateway/src/pos/ej/ej-receipt-renderer.ts",
+    "sha256": "4575ab639dd317ed2b3603e51d88e678c76ada1b01fefddb8409e3455b6e7eda",
+    "kind": "unchanged POS6 source"
+  },
+  {
+    "source": "ada-gateway/scripts/bundle-ej-receipt.mjs",
+    "destination": "ada-gateway/scripts/bundle-ej-receipt.mjs",
+    "sha256": "572a7c1ebb538860eedee5e13f875f975a80eb648c659925ce68da07fb73e29b",
+    "kind": "unchanged POS6 source"
+  },
+  {
+    "source": "frontend/src/services/api/receiptMappers.ts",
+    "destination": "frontend/src/services/api/receiptMappers.ts",
+    "sha256": "b68d6bbe1171dd41ae13e364863cd11c2574d59c5f82d7ea1e1d00723f1e6d1f",
+    "kind": "unchanged POS6 source"
+  },
+  {
+    "source": "frontend/src/types/models.ts",
+    "destination": "frontend/src/types/models.ts",
+    "sha256": "c8e1b4aac1a020366b290e880217730621f05a33bfbfe1a446f659d1c4e60a5c",
+    "kind": "unchanged POS6 source"
+  },
+  {
+    "source": "frontend/src/services/api/gatewayTypes.ts",
+    "destination": "frontend/src/services/api/gatewayTypes.ts",
+    "sha256": "f9594c8829a26debd7522a892a72de9eb3951a40c70682db1a31b892f365fa2f",
+    "kind": "unchanged POS6 source"
+  },
+  {
+    "source": "frontend/src/features/sale-policy/salePolicyTypes.ts",
+    "destination": "frontend/src/features/sale-policy/salePolicyTypes.ts",
+    "sha256": "11b41c15bd1a4da6ee0c6d672baf83885958198033cd3026b0627069a119e798",
+    "kind": "unchanged POS6 source"
+  },
+  {
+    "source": "frontend/src/features/work-policy/operationPolicyTypes.ts",
+    "destination": "frontend/src/features/work-policy/operationPolicyTypes.ts",
+    "sha256": "12d287981e5d909bcede664a85f1fd82ab35abab1f276149f75a8353a4994b8a",
+    "kind": "unchanged POS6 source"
+  },
+  {
+    "source": "frontend/src/services/receiptBrowserPrint.ts",
+    "destination": "frontend/src/services/receiptBrowserPrint.ts",
+    "sha256": "7add55c37fad63b544a72469f23a1dd6694a3e4d860c9b2bf32f6823d4d76d9d",
+    "kind": "unchanged POS6 source"
+  },
+  {
+    "source": "frontend/src/features/payment/paymentHelpers.ts",
+    "destination": "frontend/src/features/payment/paymentHelpers.ts",
+    "sha256": "cc3cba925eeac646b67c7ecf6a66e40eb2818f7efcac70bb40fa1b56b1856378",
+    "kind": "unchanged POS6 source"
+  },
+  {
+    "source": "frontend/src/services/receiptCode128.ts",
+    "destination": "frontend/src/services/receiptCode128.ts",
+    "sha256": "ba05bec8b6a748f539244439932138751a8c1ed9000f7b110a247671941816bc",
+    "kind": "unchanged POS6 source"
+  },
+  {
+    "source": "frontend/src/services/receiptSlipProfile.ts",
+    "destination": "frontend/src/services/receiptSlipProfile.ts",
+    "sha256": "a7c0de70d4a00cb73daccb92e217a50c48216cf1adc18fe37faca3584a626cc0",
+    "kind": "unchanged POS6 source"
+  },
+  {
+    "source": "frontend/src/services/receiptFormat.ts",
+    "destination": "frontend/src/services/receiptFormat.ts",
+    "sha256": "372c82aac018fc99b06240cffe85f5fae935f5792f6e75c478883626cfb081fc",
+    "kind": "unchanged POS6 source"
+  }
+]

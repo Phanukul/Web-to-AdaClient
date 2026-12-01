@@ -1,0 +1,24 @@
+{
+  "TerminalId": "",
+  "Hardware": {
+    "PrinterName": "EPSON TM-T82II Receipt",
+    "PrinterType": "DEFAULT",
+    "DrawerEscPosStatusEnabled": true,
+    "DrawerBlockOpenWhenStatusUnknown": false,
+    "DrawerStatusQueryHex": "100401",
+    "DrawerStatusReadMaxBytes": 8,
+    "DrawerStatusReadDelayMs": 50,
+    "DrawerStatusReadDelayStepMs": 50,
+    "DrawerStatusQueryAttempts": 3,
+    "DrawerStatusRetryPauseMs": 30,
+    "DrawerStatusByteIndex": 0,
+    "DrawerOpenBitMask": 4,
+    "DrawerOpenBitInverted": false,
+    "TerminalProfiles": {}
+  },
+  "Gateway": {
+    "BindAddress": "0.0.0.0",
+    "Port": 1422,
+    "Token": "GENERATE_WITH_SETUP_SCRIPT"
+  }
+}

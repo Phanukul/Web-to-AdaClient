@@ -1,0 +1,46 @@
+{
+  "name": "pos6-hardware-workshop",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n web,desktop \"npm run dev:web\" \"npm run tauri dev\"",
+    "dev:web": "vite --config frontend/vite.config.ts",
+    "dev:host": "vite --config frontend/vite.config.ts --mode desktop",
+    "build": "npm run build:frontend && npm run build:gateway",
+    "build:frontend": "tsc -p frontend/tsconfig.json && vite build --config frontend/vite.config.ts && vite build --config frontend/vite.config.ts --mode desktop && node scripts/finalize-host.mjs",
+    "build:gateway": "npm --prefix ada-gateway run build",
+    "tauri": "npm --prefix tauri-shell run tauri --",
+    "build:adaclient": "dotnet publish AdaClient.App/AdaClient.App.csproj -c Release -r win-x64 --self-contained true -o AdaClient.App/publish -p:NuGetAudit=false",
+    "test:adaclient": "AdaClient.App\\publish\\AdaClient.App.exe --self-test",
+    "test": "node --test tests/bridge.test.mjs tests/pos6.test.mjs",
+    "test:native": "node --test tests/native-pipe.test.mjs",
+    "preview:web": "vite preview --config frontend/vite.config.ts --port 1421 --strictPort",
+    "package:pos": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-pos.ps1"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.0.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "@nestjs/common": "^10.4.15",
+    "@nestjs/core": "^10.4.15",
+    "@nestjs/platform-express": "^10.4.15",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "qrcode-generator": "^2.0.4",
+    "bwip-js": "^4.11.4"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0",
+    "@vitejs/plugin-react": "^4.5.0",
+    "concurrently": "^9.1.2",
+    "vite": "^6.3.5",
+    "typescript": "~5.8.3",
+    "@types/node": "^22.10.1",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@types/express": "^4.17.21",
+    "@nestjs/cli": "^10.4.9",
+    "esbuild": "^0.25.12"
+  }
+}

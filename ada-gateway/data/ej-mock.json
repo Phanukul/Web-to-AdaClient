@@ -1,0 +1,64 @@
+{
+  "docNo": "EJ-WORKSHOP-0001",
+  "date": "2026-11-26T10:00:00+07:00",
+  "printCount": 0,
+  "cashier": {
+    "id": "TEST",
+    "name": "WORKSHOP TEST ONLY"
+  },
+  "branch": null,
+  "remark": "TEST ONLY — ข้อมูลจำลอง ไม่ใช่ใบเสร็จจริง",
+  "lines": [
+    {
+      "line": 1,
+      "productCode": "MOCK-A",
+      "productName": "สินค้าทดสอบ A",
+      "unit": "ชิ้น",
+      "qty": 2,
+      "price": 25,
+      "discount": 0,
+      "amount": 50,
+      "netAmount": 50
+    },
+    {
+      "line": 2,
+      "productCode": "MOCK-B",
+      "productName": "สินค้าทดสอบ B",
+      "unit": "ชิ้น",
+      "qty": 1,
+      "price": 35,
+      "discount": 0,
+      "amount": 35,
+      "netAmount": 35
+    }
+  ],
+  "payments": [
+    {
+      "method": "เงินสด",
+      "fmtCode": "001",
+      "amount": 85,
+      "received": 100,
+      "change": 15,
+      "status": "confirmed"
+    }
+  ],
+  "subTotal": 85,
+  "discount": 0,
+  "tax": 0,
+  "total": 85,
+  "status": "completed",
+  "format": {
+    "sections": [],
+    "messages": {
+      "header": [
+        "WORKSHOP — TEST ONLY",
+        "ข้อมูลจำลอง ไม่ใช่ใบเสร็จจริง"
+      ],
+      "footer": [
+        "TEST ONLY — ทดสอบพิมพ์ EJ"
+      ]
+    },
+    "paperWidthMm": 80
+  },
+  "repack": []
+}

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-hardware-command"
+description = "Enables the hardware_command command without any pre-configured scope."
+commands.allow = ["hardware_command"]
+
+[[permission]]
+identifier = "deny-hardware-command"
+description = "Denies the hardware_command command without any pre-configured scope."
+commands.deny = ["hardware_command"]

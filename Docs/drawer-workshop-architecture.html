@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workshop v3 — เว็บส่งคำสั่งไป POS อย่างไร</title>
+<style>
+:root{--ink:#173144;--muted:#52697b;--line:#d9e3e9;--green:#146d5d;--blue:#285db0;--bg:#f3f6f8}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 Tahoma,"Segoe UI",sans-serif}main{max-width:1140px;margin:auto;padding:48px 28px 64px}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(28px,4vw,42px);line-height:1.4;max-width:900px;margin-bottom:16px}h2{font-size:25px;line-height:1.5;margin-bottom:18px}h3{font-size:18px;margin-bottom:8px}p{margin-bottom:12px}.eyebrow{color:var(--green);font-size:12px;font-weight:bold;letter-spacing:2px;margin-bottom:12px}.lead{font-size:19px;max-width:950px;color:var(--muted)}.summary{background:#e4f2ed;border-left:4px solid var(--green);padding:16px 20px;border-radius:0 12px 12px 0;margin:24px 0}.summary p:last-child{margin:0}nav{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 36px}nav a{border:1px solid var(--line);border-radius:99px;padding:7px 15px;background:#fff;text-decoration:none;color:var(--ink)}section{margin-top:32px;scroll-margin-top:20px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;margin-top:18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.machine{border-top:4px solid var(--blue)}.machine.pos{border-top-color:var(--green)}.tag{display:inline-block;font-size:12px;font-weight:bold;background:#eaf0fa;color:var(--blue);padding:3px 10px;border-radius:6px;margin-bottom:10px}.pos .tag{background:#e4f2ed;color:var(--green)}.address{font-family:Consolas,monospace;font-size:16px;font-weight:bold;margin:12px 0;overflow-wrap:anywhere}.muted,small{color:var(--muted)}ul,ol{padding-left:23px;margin:10px 0}li{margin:7px 0}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;vertical-align:top;padding:16px 12px;border-bottom:1px solid var(--line)}th{font-size:14px;background:#f3f6f8}td:first-child{font-weight:bold}tr:last-child td{border-bottom:0}code{font:14px/1.7 Consolas,monospace;background:#eef2f6;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}pre{background:#132b3b;color:#e9f2f6;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 Consolas,monospace}pre code{background:none;padding:0;color:inherit}.controls{display:flex;gap:10px;flex-wrap:wrap}.control-label{font-weight:bold;margin:16px 0 8px}button{font:inherit;font-size:14px;padding:10px 16px;border:1px solid #b7c9d4;border-radius:9px;background:white;color:var(--ink);cursor:pointer}button[aria-pressed="true"]{background:var(--green);color:white;border-color:var(--green)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e19d25;outline-offset:3px}.diagram{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}.lane{background:#f3f7fc;padding:22px;border:1px solid #cbdcef;border-radius:14px}.lane.poslane{background:#f0f8f5;border-color:#b8d7c9}.node{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:10px}.node strong{display:block}.node small{display:block;line-height:1.7}.arrow{font-size:13px;text-align:center;color:var(--muted);padding:8px 0 0}.step{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--green);color:white;font-size:12px;margin-right:7px}.transport{padding:12px 14px;border:1px dashed #7b9ab8;border-radius:10px;margin:14px 0 0;background:#eaf2fc;font-size:14px}.data-note{padding:16px;background:#fff5dd;border-left:4px solid #d29b34;border-radius:6px;margin-top:18px}.result{margin-top:16px;font-size:14px;color:var(--muted)}.checks{counter-reset:steps}.checks li{margin-bottom:14px}details{background:white;border:1px solid var(--line);border-radius:12px;margin-top:12px;padding:16px 20px}summary{cursor:pointer;font-weight:bold}details[open] summary{margin-bottom:12px}.hint{font-size:14px;color:var(--muted);margin-top:12px}a{color:var(--blue)}.faq dt{font-weight:bold;margin-top:20px}.faq dd{margin:6px 0 0;color:var(--muted)}footer{border-top:1px solid var(--line);margin-top:36px;padding-top:20px;font-size:13px;color:var(--muted)}[hidden]{display:none!important}@media(max-width:760px){main{padding:28px 16px 40px}.grid,.diagram{grid-template-columns:1fr}.panel{padding:18px}.lane{padding:16px}h2{font-size:22px}}@media print{body{background:white}main{padding:0}nav,.controls,.control-label{display:none}.panel,.lane{break-inside:avoid}details{break-inside:avoid}button{display:none}}
+</style>
+</head>
+<body><main>
+<header><div class="eyebrow">POS6 HARDWARE WORKSHOP · VERSION 3</div>
+<h1>กดที่เว็บ<br>แล้วอุปกรณ์บน POS ทำงานได้อย่างไร?</h1>
+<p class="lead">Workshop นี้ใช้คอมพิวเตอร์ 2 เครื่อง: เครื่องคุณเปิดเว็บ ส่วนเครื่อง POS รับคำขอและสั่งเครื่องพิมพ์หรือลิ้นชักที่ต่ออยู่กับ POS</p>
+<div class="summary"><p><strong>กดได้ 2 ที่:</strong> เบราว์เซอร์บนเครื่องคุณ หรือหน้าเว็บที่อยู่ใน POS Client</p><p><strong>อุปกรณ์ทำงานที่เดียว:</strong> เครื่อง POS เป้าหมาย ไม่ว่าจะกดมาจากที่ไหน</p></div>
+</header>
+<nav aria-label="หัวข้อ"><a href="#machines">1. แต่ละเครื่องทำอะไร</a><a href="#buttons">2. สามปุ่มต่างกันอย่างไร</a><a href="#flow">3. ดูเส้นทางคำสั่ง</a><a href="#start">4. เริ่มทดสอบ</a><a href="#technical">รายละเอียดสำหรับพัฒนา</a></nav>
+<section id="machines"><h2>1. อะไรอยู่บนเครื่องไหน?</h2>
+<div class="grid">
+<article class="panel machine"><span class="tag">เครื่องคุณ · เปิดเว็บ</span><h3>รันเว็บที่มี 3 ปุ่ม</h3><p>มีหน้าจอ React และตัวส่งต่อคำขอไป POS เรียกว่า <strong>Web relay</strong></p><div class="address">172.16.100.91 : 1421</div><ul><li>รัน <code>npm.cmd run dev:web</code> ค้างไว้</li><li>เปิดเบราว์เซอร์ที่ <code>http://localhost:1421</code></li><li>เก็บ JSON สำหรับปุ่ม “พิมพ์ EJ จากเว็บ”</li></ul><p class="hint">พอร์ต 1421 คือที่อยู่ของหน้าเว็บ และเป็นต้นทางที่ POS โหลดหน้าเว็บเข้า iframe</p></article>
+<article class="panel machine pos"><span class="tag">เครื่อง POS · ควบคุมอุปกรณ์</span><h3>เปิด POS6-Workshop.exe</h3><p>EXE เปิดหน้าต่าง Client และเริ่ม <strong>Gateway + AdaClient</strong> ให้โดยอัตโนมัติ</p><div class="address">172.16.100.19 : 1422</div><ul><li>Gateway รับ API และจัดการคำขอ</li><li>AdaClient สั่งงานผ่าน Windows driver</li><li>เครื่องพิมพ์อยู่ฝั่ง POS และลิ้นชักต่อผ่านเครื่องพิมพ์</li></ul><p class="hint">พอร์ต 1422 คือจุดรับ API ของ POS ต้องเข้าถึงจากเครื่องคุณได้เมื่อกดผ่านเว็บภายนอก</p></article>
+</div><p class="hint">IP ด้านบนคือค่าที่ตั้งไว้ล่าสุดใน Workshop หาก POS เปลี่ยน IP ให้แก้ <code>posBaseUrl</code> ใน <code>web-connection.local.json</code> บนเครื่องคุณ</p>
+</section>
+<section id="buttons"><h2>2. สามปุ่มใช้ข้อมูลจากที่ไหน?</h2>
+<div class="panel table-wrap"><table><thead><tr><th>ปุ่มที่กด</th><th>เว็บส่งอะไร?</th><th>POS ทำอะไร?</th></tr></thead><tbody>
+<tr><td>เปิดลิ้นชัก</td><td>คำขอเปิดลิ้นชัก พร้อมรหัสคำขอ</td><td>ส่งคำสั่งผ่าน driver/เครื่องพิมพ์ เพื่อเปิดลิ้นชัก<br><small>ไม่มีข้อมูลใบเสร็จ และไม่พิมพ์ EJ</small></td></tr>
+<tr><td>พิมพ์ EJ<br><small>ปุ่มเดิม · ข้อมูลบน POS</small></td><td>เลขเอกสารตัวอย่างและรหัสคำขอ</td><td>อ่าน <code>ada-gateway/data/ej-mock.json</code> บน POS แล้วสร้างใบเสร็จและพิมพ์<br><small>ตัวอย่าง EJ-WORKSHOP-0001 · ยอด 85 บาท</small></td></tr>
+<tr><td>พิมพ์ EJ จากเว็บ<br><small>ปุ่มใหม่ · ข้อมูลจากเว็บ</small></td><td>JSON รายการสินค้า ยอดเงิน และรหัสคำขอ</td><td>ตรวจ JSON ที่รับมา แล้วสร้างใบเสร็จและพิมพ์<br><small>ตัวอย่าง EJ-WEB-0001 · ยอด 105 บาท · หัว WEB JSON — TEST ONLY</small></td></tr>
+</tbody></table></div>
+<div class="summary"><p><strong>ความต่างของสองปุ่มพิมพ์อยู่ที่ “แหล่งข้อมูล”</strong> ส่วนตัวสร้างใบเสร็จ ตัวพิมพ์ และเครื่องพิมพ์ปลายทาง ใช้เส้นทางร่วมกันบน POS</p><p>ทั้งสองปุ่มพิมพ์ไม่สั่งเปิดลิ้นชัก ข้อมูลทั้งหมดเป็น mock สำหรับทดสอบ</p></div>
+</section>
+<section id="flow"><h2>3. เลือกดูเส้นทางการทำงาน</h2><p class="muted">เลือกจุดที่กดและประเภทงาน ภาพด้านล่างจะเปลี่ยนตามตัวเลือก เป็นภาพอธิบายเท่านั้น ไม่ได้ส่งคำสั่งไปอุปกรณ์</p>
+<div class="panel">
+<div class="control-label">กดจากที่ไหน?</div><div class="controls" role="group" aria-label="จุดที่กด"><button type="button" data-place="web" aria-pressed="true">เว็บบนเครื่องคุณ</button><button type="button" data-place="pos" aria-pressed="false">ใน POS Client</button></div>
+<div class="control-label">กดปุ่มอะไร?</div><div class="controls" role="group" aria-label="ประเภทงาน"><button type="button" data-action="drawer" aria-pressed="false">เปิดลิ้นชัก</button><button type="button" data-action="local" aria-pressed="false">พิมพ์ EJ</button><button type="button" data-action="web" aria-pressed="true">พิมพ์ EJ จากเว็บ</button></div>
+<div id="flow-description" aria-live="polite">
+<div class="diagram">
+<div class="lane"><span class="tag">เครื่องคุณ · 172.16.100.91</span><h3 id="left-title">กดปุ่มบนเว็บ</h3><div class="node"><strong id="web-step">1. หน้าเว็บสร้างคำขอ</strong><small id="web-detail">แนบ JSON รายการสินค้าและยอดเงินจากเว็บ</small></div><div class="arrow" id="left-arrow">↓ HTTP ภายในเครื่องคุณ</div><div class="node" id="relay-node"><strong>2. Web relay ส่งต่อ</strong><small>เพิ่ม token ฝั่ง server แล้วส่งไป API บน POS</small></div><div class="transport" id="crossing">ส่งคำขอผ่าน LAN → 172.16.100.19:1422</div></div>
+<div class="lane poslane"><span class="tag">เครื่อง POS · 172.16.100.19</span><div id="host-node" hidden><div class="node"><strong>1. กดในเว็บที่แสดงผ่าน iframe</strong><small>หน้าเว็บเดียวกับเครื่องคุณ แต่แสดงอยู่ในหน้าต่าง POS Client</small></div><div class="arrow">↓ postMessage → React Host → Tauri</div></div><div class="node"><strong id="gateway-title">3. Gateway รับ API</strong><small id="gateway-detail">ตรวจ JSON และยอดเงิน แล้วใช้ตัวสร้างใบเสร็จของ POS6</small></div><div class="arrow">↓ Named Pipe · สื่อสารภายในเครื่อง POS</div><div class="node"><strong id="native-title">4. AdaClient รับงานพิมพ์</strong><small>เรียก Windows driver ตามเครื่องพิมพ์ที่ตั้งไว้บน POS</small></div><div class="arrow">↓</div><div class="node"><strong id="device-title">5. เครื่องพิมพ์พิมพ์ EJ</strong><small id="device-detail">ลิ้นชักไม่ถูกสั่งเปิดจากงานพิมพ์นี้</small></div></div>
+</div><div class="data-note" id="data-note">ข้อมูลมาจากเว็บ: frontend/src/features/workshop/ej-web-mock.json</div><p class="result">ผลลัพธ์ส่งกลับตามเส้นทางเดิมไปแสดงใต้ปุ่ม เช่น “ส่งคำสั่งเข้า Windows แล้ว” ต้องตรวจผลจริงที่ลิ้นชักหรือกระดาษอีกครั้ง</p>
+</div></div>
+<p class="hint"><strong>iframe</strong> คือพื้นที่ที่นำหน้าเว็บมาแสดงอยู่ในหน้าต่าง Client ส่วน <strong>Named Pipe</strong> คือช่องทางให้ Gateway คุยกับ AdaClient ภายในเครื่อง POS ไม่ใช่พอร์ต LAN อีกพอร์ตหนึ่ง</p>
+</section>
+<section id="start"><h2>4. ต้องเปิดอะไรบ้างก่อนทดสอบ?</h2>
+<div class="grid"><article class="panel"><h3>บนเครื่องคุณ</h3><ol class="checks"><li>เข้าโฟลเดอร์โปรเจกต์ แล้วรันเว็บ<pre>cd D:\POS6\Web-to-AdaClient
+npm.cmd run dev:web</pre></li><li>เปิด <code>http://localhost:1421</code> และเปิดโปรเซสเว็บค้างไว้</li><li>ตรวจ <code>web-connection.local.json</code> ให้ชี้ POS ปัจจุบันที่ <code>http://172.16.100.19:1422</code></li></ol></article>
+<article class="panel"><h3>บนเครื่อง POS</h3><ol class="checks"><li>ปิด Client เก่า แล้วแตก <strong>pos6-workshop-v3.zip ทั้งชุด</strong> ลงโฟลเดอร์ใหม่</li><li>เปิด <strong>POS6-Workshop.exe</strong> ค้างไว้ โดยเก็บ <code>runtime/</code>, <code>ada-gateway/</code>, <code>AdaClient.App/</code> และ <code>hardware-config.json</code> ข้าง EXE ให้ครบ</li><li>ตั้งชื่อ printer queue ใน <code>hardware-config.json</code> ให้ตรงกับ Windows ต้องมี driver และ WebView2 Runtime</li></ol></article></div>
+<div class="panel"><h3>ตรวจการเชื่อมต่อก่อนกดอุปกรณ์</h3><p>จาก <strong>เครื่องคุณ</strong> เปิด <code>http://172.16.100.19:1422/health</code></p><p>ถ้าเห็น <code>Gateway authentication required</code> แปลว่าเชื่อมถึง Gateway แล้ว เบราว์เซอร์ถูกปฏิเสธเพราะไม่ได้แนบ token ส่วน Web relay จะแนบ token ให้ตอนส่งคำขอจริง</p><p class="hint">หากหมดเวลา ให้ตรวจ IP ปัจจุบันของ POS, Client ที่เปิดอยู่, firewall TCP 1422 และเครือข่าย ส่วน <code>127.0.0.1</code> หรือ <code>localhost</code> หมายถึงเครื่องที่กำลังเปิดเบราว์เซอร์ ใช้แทน IP ของอีกเครื่องไม่ได้</p></div>
+</section>
+<section><h2>คำถามที่พบบ่อย</h2><div class="panel"><dl class="faq">
+<dt>ต้องรันเว็บค้างไว้ไหม?</dt><dd>ต้องรันไว้บนเครื่องคุณ เพราะ POS Client โหลดหน้าเว็บจากเครื่องคุณมาแสดงผ่าน iframe ส่วน Gateway กับ AdaClient เริ่มอัตโนมัติเมื่อเปิด EXE บน POS</dd>
+<dt>JSON ของปุ่มเดิมฝังอยู่ใน EXE หรือเปล่า?</dt><dd>เป็นไฟล์แยกในชุด ZIP บน POS ที่ ada-gateway/data/ej-mock.json สามารถแก้ข้อมูลทดสอบในไฟล์นั้นได้</dd>
+<dt>ถ้าจะเปลี่ยนข้อมูลของปุ่ม “พิมพ์ EJ จากเว็บ” ต้องแก้ตรงไหน?</dt><dd>แก้ frontend/src/features/workshop/ej-web-mock.json บนเครื่องคุณ แล้วให้เว็บโหลดข้อมูลใหม่ เมื่อใช้ dev server ปัจจุบันไม่ต้องบิวด์ EXE ใหม่เพื่อเปลี่ยน JSON ตัวอย่าง</dd>
+<dt>ทำไมปุ่มใหม่ต้องใช้ EXE ชุด v3?</dt><dd>ชุด v3 มี Gateway endpoint ใหม่และ Host/Tauri ที่ส่ง JSON ต่อได้ ต้องอัปเดตทั้งชุด ไม่ใช่คัดลอกเฉพาะ EXE</dd>
+<dt>ขึ้นว่าส่งสำเร็จ แปลว่ากระดาษออกแล้วหรือยัง?</dt><dd>submitted หมายถึงส่งคำสั่งเข้า Windows แล้ว ยังไม่ได้ยืนยันผลทางกายภาพ หากไม่ทราบผล ระบบไม่ส่งซ้ำอัตโนมัติ ให้ตรวจอุปกรณ์ก่อนกดใหม่</dd>
+</dl></div></section>
+<section id="technical"><h2>รายละเอียดสำหรับนำกลับไปต่อใน POS6</h2><p class="muted">ส่วนนี้สำหรับคนแก้โค้ด เปิดอ่านเฉพาะหัวข้อที่ต้องการได้</p>
+<details><summary>โครงสร้างโปรเจกต์และหน้าที่แต่ละส่วน</summary><div class="table-wrap"><table><thead><tr><th>โฟลเดอร์ / ไฟล์</th><th>หน้าที่</th></tr></thead><tbody>
+<tr><td>frontend/src/features/workshop/</td><td>หน้าเว็บสามปุ่ม (.tsx) และ ej-web-mock.json</td></tr><tr><td>frontend/src/features/backoffice-documents/</td><td>React Host ครอบ iframe และรับ postMessage</td></tr><tr><td>frontend/server/hardware-relay.ts</td><td>ส่งคำขอจากเว็บเครื่องคุณไป POS โดยเก็บ token ฝั่ง server</td></tr><tr><td>ada-gateway/src/hardware/</td><td>NestJS controller/service สำหรับคำสั่งอุปกรณ์และ Named Pipe client</td></tr><tr><td>ada-gateway/src/pos/ej/</td><td>อ่าน JSON บน POS หรือรับ JSON จากเว็บ → ตรวจข้อมูล → สร้างใบเสร็จ</td></tr><tr><td>AdaClient.Core / Services / WebSocket / App</td><td>C# models/interfaces, hardware logic, transport และตัวรัน/ตัวพิมพ์</td></tr><tr><td>tauri-shell/src-tauri/</td><td>Rust shell เริ่ม local services และส่งคำขอจาก Host ไป Gateway</td></tr></tbody></table></div></details>
+<details><summary>API ของแต่ละปุ่ม</summary><pre>เปิดลิ้นชัก
+POST /v1/hardware/command
+{ "action": "open_drawer", "requestId": "UUID" }
+
+พิมพ์ EJ — อ่านข้อมูลบน POS
+POST /v1/pos/ej/print
+{ "docNo": "EJ-WORKSHOP-0001", "requestId": "UUID" }
+
+พิมพ์ EJ จากเว็บ — ส่งข้อมูลไปกับคำขอ
+POST /v1/pos/ej/print-from-web
+{ "requestId": "UUID", "receipt": { "docNo": "EJ-WEB-0001", "lines": [ ... ], ... } }</pre><p>ทั้งสาม endpoint อยู่บน Gateway ของ POS และต้องมี Authorization token ฝั่งเว็บเรียก /api/hardware/command บนเครื่องคุณก่อน แล้ว relay จะแปลงเป็น endpoint ที่ตรงกับงาน</p><p>JSON จากเว็บรับได้สูงสุด 64 KiB / 100 รายการ ตรวจชนิดข้อมูลและยอดรวมก่อนพิมพ์ Gateway เป็นผู้สร้าง HTML และเลือกเครื่องพิมพ์ตาม config</p></details>
+<details><summary>ส่วนที่ใช้ของ POS6 และส่วนที่จำลองไว้</summary><p>ใช้โครงสร้าง React/TypeScript → NestJS → Named Pipe → AdaClient/C# พร้อม Tauri shell ตามแนวทาง POS6 ไฟล์ต้นฉบับที่คัดตรง 27 ไฟล์มีรายการและ SHA256 ใน <a href="pos6-source-manifest.json">source manifest</a></p><p>Controller/service และ pipe server ปรับให้เหลืองานใน Workshop ข้อมูล EJ ยังเป็น mock ไม่ได้ต่อระบบขาย ฐานข้อมูล session กะ และสิทธิ์จริง ส่วน web relay กับ iframe device protocol เป็นส่วนทดลองที่ต้องนำไปรวมใน POS6</p><p>Activity log ปัจจุบันเขียน JSONL ของ WORKSHOP-MOCK ยังไม่ได้เขียน TCNTUsrActivityEvent เมื่อนำเข้า POS6 ต้องต่อ repository, การตรวจสิทธิ์ และ activity service จริงก่อนใช้งาน production</p></details>
+<details><summary>ดู log เมื่อติดปัญหา</summary><p>บน POS เปิดโฟลเดอร์ <code>%LOCALAPPDATA%\Pos6HardwareWorkshop</code></p><ul><li><code>runtime.log</code> — การเริ่ม Gateway/AdaClient</li><li><code>gateway-audit.jsonl</code> — คำขอและผลการทำงาน</li><li><code>adaclient-jobs.json</code> — ประวัติกันคำสั่งซ้ำและงานไม่ทราบผล</li></ul><p>หากสถานะ unknown ให้ตรวจอุปกรณ์และประวัติก่อน หลีกเลี่ยงการลบ journal เพื่อกดซ้ำโดยยังไม่รู้ผลเดิม</p></details>
+</section>
+<footer>เอกสาร Workshop v3 · IP ตามการตั้งค่าล่าสุด 26 พฤศจิกายน 2026 · หน้านี้เปิดอ่านแบบออฟไลน์ได้ และตัวเลือกภาพประกอบไม่เชื่อมต่อ POS หรือสั่งอุปกรณ์</footer>
+</main>
+<script>
+(()=>{
+ let place='web',action='web';
+ const el=id=>document.getElementById(id);
+ const update=()=>{
+  document.querySelectorAll('[data-place]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.place===place)));
+  document.querySelectorAll('[data-action]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.action===action)));
+  const onPos=place==='pos',drawer=action==='drawer',fromWeb=action==='web';
+  el('left-title').textContent=onPos?'ให้ POS โหลดหน้าเว็บ':'กดปุ่มบนเว็บ';
+  el('web-step').textContent=onPos?'เว็บเซิร์ฟเวอร์ยังต้องเปิดอยู่':'1. หน้าเว็บสร้างคำขอ';
+  el('web-detail').textContent=onPos?'ส่งหน้าเว็บและข้อมูลตัวอย่างของปุ่มใหม่ไปแสดงใน iframe บน POS':drawer?'ส่ง action: open_drawer และรหัสคำขอ':fromWeb?'แนบ JSON รายการสินค้าและยอดเงินจากเว็บ':'ส่งเลขเอกสาร EJ-WORKSHOP-0001 และรหัสคำขอ';
+  el('relay-node').hidden=onPos;el('left-arrow').hidden=onPos;el('host-node').hidden=!onPos;
+  el('crossing').textContent=onPos?'POS โหลดหน้าเว็บ ← http://172.16.100.91:1421 (ขั้นตอนเปิดหน้าจอ)':'ส่งคำขอผ่าน LAN → http://172.16.100.19:1422';
+  el('gateway-title').textContent=onPos?'2. Gateway รับ API ภายใน POS':'3. Gateway รับ API จากเครื่องคุณ';
+  el('gateway-detail').textContent=drawer?'รับคำขอเปิดลิ้นชัก และเตรียมคำสั่งอุปกรณ์':fromWeb?'ตรวจ JSON ที่มากับคำขอ แล้วสร้างใบเสร็จด้วย renderer ของ POS6':'อ่าน ada-gateway/data/ej-mock.json บน POS แล้วสร้างใบเสร็จ';
+  el('native-title').textContent=(onPos?'3. ':'4. ')+(drawer?'AdaClient รับคำสั่งเปิดลิ้นชัก':'AdaClient รับงานพิมพ์');
+  el('device-title').textContent=(onPos?'4. ':'5. ')+(drawer?'เครื่องพิมพ์ส่ง pulse ไปที่ลิ้นชัก':'เครื่องพิมพ์พิมพ์ EJ');
+  el('device-detail').textContent=drawer?'ลิ้นชักที่ต่อกับเครื่องพิมพ์ได้รับคำสั่งเปิด':'ลิ้นชักไม่ถูกสั่งเปิดจากงานพิมพ์นี้';
+  el('data-note').textContent=drawer?'คำขอนี้ไม่มี JSON ใบเสร็จ มีเพียงคำสั่งเปิดลิ้นชักและรหัสคำขอ':fromWeb?'แหล่งข้อมูล: frontend/src/features/workshop/ej-web-mock.json บนเครื่องคุณ → JSON เดินทางไปกับคำขอพิมพ์':'แหล่งข้อมูล: ada-gateway/data/ej-mock.json บน POS → เว็บส่งแค่เลขเอกสาร ไม่ได้ส่งรายการสินค้า';
+ };
+ document.querySelectorAll('[data-place]').forEach(b=>b.addEventListener('click',()=>{place=b.dataset.place;update();}));
+ document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>{action=b.dataset.action;update();}));update();
+})();
+</script></body></html>

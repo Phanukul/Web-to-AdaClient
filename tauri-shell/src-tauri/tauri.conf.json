@@ -1,0 +1,30 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "POS6 Hardware Workshop",
+  "version": "0.3.0",
+  "identifier": "com.workshop.drawerbridge",
+  "build": {
+    "beforeDevCommand": "npm --prefix .. run dev:host",
+    "devUrl": "http://127.0.0.1:1420/host.html",
+    "beforeBuildCommand": "npm --prefix .. run build",
+    "frontendDist": "../../dist/host"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "POS6 Hardware Workshop",
+        "width": 960,
+        "height": 740,
+        "minWidth": 580,
+        "minHeight": 650
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src http://172.16.100.91:1421; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": false
+  }
+}

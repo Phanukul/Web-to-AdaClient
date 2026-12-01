@@ -1,0 +1,7 @@
+{
+  "name": "pos6-workshop-shell",
+  "private": true,
+  "scripts": {
+    "tauri": "tauri"
+  }
+}

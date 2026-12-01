@@ -1,0 +1,2 @@
+# Keep source bytes unchanged: the POS6 source manifest verifies SHA256 hashes.
+* -text
